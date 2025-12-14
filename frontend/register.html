@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles_auth.css" />
+  </head>
+  <body class="auth-body register-page">
+    <div class="bg-gradient">
+      <div class="blob blob-one"></div>
+      <div class="blob blob-two"></div>
+      <div class="blood-drop"></div>
+    </div>
+
+    <header class="auth-header">
+      <img src="/logo.jpg" alt="SecureHealth Logo" class="brand-logo" />
+      <div>
+        <h1>SecureHealth AI</h1>
+        <p>Advanced Diabetes Detection System</p>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-card glass">
+        <div class="card-head">
+          <p class="eyebrow">Create account</p>
+          <h2>Create Your SecureHealth Account</h2>
+          <p>Unlock personalized predictions and encrypted records.</p>
+        </div>
+        <form id="register-form" class="grid-form" novalidate>
+          <div class="field">
+            <input type="text" id="reg-name" name="name" required placeholder=" " />
+            <label for="reg-name">Full Name</label>
+          </div>
+          <div class="field">
+            <input type="tel" id="reg-phone" name="phone" required placeholder=" " />
+            <label for="reg-phone">Phone Number</label>
+          </div>
+          <div class="field">
+            <input type="number" id="reg-age" name="age" min="1" max="120" required placeholder=" " />
+            <label for="reg-age">Age</label>
+          </div>
+          <div class="field">
+            <input type="text" id="reg-nationality" name="nationality" required placeholder=" " />
+            <label for="reg-nationality">Nationality</label>
+          </div>
+          <div class="field wide">
+            <input type="text" id="reg-address" name="address" required placeholder=" " />
+            <label for="reg-address">Address</label>
+          </div>
+          <div class="field">
+            <input type="email" id="reg-email" name="email" required placeholder=" " />
+            <label for="reg-email">Email Address</label>
+          </div>
+          <div class="field">
+            <input type="password" id="reg-password" name="password" required placeholder=" " />
+            <label for="reg-password">Password</label>
+          </div>
+          <div class="field">
+            <input type="password" id="reg-confirm" name="confirm_password" required placeholder=" " />
+            <label for="reg-confirm">Confirm Password</label>
+          </div>
+          <div class="field">
+            <select id="reg-role" name="role" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="patient">Patient</option>
+              <option value="doctor">Doctor</option>
+              <option value="admin">Admin</option>
+            </select>
+            <label for="reg-role">Select Role</label>
+          </div>
+          <div class="form-message" id="register-message"></div>
+          <button type="submit" class="primary-btn" data-loading="Creating account...">
+            Create Account
+          </button>
+        </form>
+        <p class="form-footer">
+          Already registered?
+          <a href="/frontend/login.html" class="link">Login</a>
+        </p>
+      </section>
+    </main>
+
+    <script src="/static/auth.js" defer></script>
+  </body>
+</html>

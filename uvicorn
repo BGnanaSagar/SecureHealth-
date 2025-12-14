@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# Uvicorn wrapper that automatically handles port conflicts
+# Usage: ./uvicorn main:app --host 0.0.0.0 --port 8000
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+# Extract port from arguments
+PORT=8000
+ARGS=("$@")
+for i in "${!ARGS[@]}"; do
+    if [[ "${ARGS[$i]}" == "--port" ]] && [[ $((i+1)) -lt ${#ARGS[@]} ]]; then
+        PORT="${ARGS[$((i+1))]}"
+        break
+    fi
+done
+
+# Check if port is in use and kill the process if needed
+if command -v lsof > /dev/null 2>&1; then
+    if lsof -ti:$PORT > /dev/null 2>&1; then
+        echo "Port $PORT is already in use. Stopping existing process..."
+        lsof -ti:$PORT | xargs kill -9 2>/dev/null
+        sleep 1
+        echo "Port $PORT is now free. Starting server..."
+    fi
+fi
+
+# Activate virtual environment if it exists
+if [ -d "venv" ]; then
+    source venv/bin/activate
+fi
+
+# Run uvicorn with all original arguments
+exec uvicorn "$@"
+
+
+
+
+
+
